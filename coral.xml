@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <remote name="heckeroid-github" fetch="https://github.com/" />
+  <remote name="mindthegapps-gitlab" fetch="https://gitlab.com/" />
 
   <remove-project path="device/google/coral" optional="true" />
   <remove-project path="vendor/google/coral" optional="true" />
   <remove-project path="kernel/google/msm-4.14" optional="true" />
   <remove-project path="packages/apps/ElmyraService" optional="true" />
+  <remove-project path="vendor/gapps" optional="true" />
   <remove-project path="vendor/hecker/floral/motionsense" optional="true" />
   <remove-project path="vendor/hecker/floral/faceid" optional="true" />
   <remove-project path="vendor/hecker/floral/suite" optional="true" />
@@ -30,6 +32,11 @@
            path="vendor/hecker/floral/suite"
            remote="heckeroid-github"
            revision="main" />
+
+  <project name="MindTheGapps/vendor_gapps"
+           path="vendor/gapps"
+           remote="mindthegapps-gitlab"
+           revision="cinnamonbun" />
 
   <project name="its-hecker/floral-motionsense-plugin"
            path="vendor/hecker/floral/motionsense"

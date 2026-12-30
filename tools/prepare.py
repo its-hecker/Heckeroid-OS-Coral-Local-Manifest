@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Prepare Motion Sense and 3D Face ID plugins against the LineageOS 24.0 Coral tree."""
+"""Prepare Motion Sense, 3D Face ID, and Google Camera against the LineageOS 24.0 Coral tree."""
 
 import argparse
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+
+import google_camera
 
 
 OVERLAY_ROOTS = [
@@ -47,15 +49,19 @@ def prepare(rom, offline=False, allowlists=(), biometrics=()):
     required = [
         "device/google/coral/BoardConfig-common.mk",
         "vendor/google/coral/Android.bp",
+        "vendor/gapps/arm64/arm64-vendor.mk",
         "frameworks/base/packages/SystemUI/res/values/config.xml",
         "frameworks/base/core/res/res/values/config.xml",
         f"{motion}/tools/prepare.py",
         f"{face}/tools/prepare.py",
         f"{suite}/suite.mk",
+        f"{suite}/prebuilts/google-camera/camera.mk",
     ]
     missing = [rel for rel in required if not (rom / rel).is_file()]
     if missing:
         raise ValueError("Missing source inputs:\n  " + "\n  ".join(missing))
+
+    google_camera.prepare(rom, offline)
 
     run(rom, face, "apply_framework_fixes.py", "--rom-root", rom, "--check")
     if (rom / suite / "tools/prepare.py").is_file():
