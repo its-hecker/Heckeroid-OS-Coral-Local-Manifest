@@ -25,7 +25,7 @@ fi
 python3 "$manifest_dir/tools/prepare.py" --rom-root "$PWD" "$@"
 
 source build/envsetup.sh
-lunch "heckeroid_coral-bp2a-${VARIANT}" || lunch "heckeroid_coral-${VARIANT}"
+lunch "heckeroid_coral-hecker_suite-${VARIANT}"
 
 out_product="$(get_build_var PRODUCT_OUT)"
 # Remove stale LineageOS/AOSP camera and AudioFX APKs from any earlier build output.
