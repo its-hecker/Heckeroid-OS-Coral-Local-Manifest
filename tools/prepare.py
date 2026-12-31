@@ -94,6 +94,10 @@ def prepare(rom, offline=False, allowlists=(), biometrics=()):
     for plugin in (motion, face):
         run(rom, plugin, "verify_ready.py")
 
+    asset_args = ["--offline"] if offline else []
+    run(rom, suite, "fetch_depth_assets.py", *asset_args)
+    run(rom, suite, "fetch_theme_assets.py", *asset_args)
+
     if (rom / suite / "tools/prepare.py").is_file():
         run(rom, suite, "prepare.py", "--rom-root", rom, "--verify")
 
