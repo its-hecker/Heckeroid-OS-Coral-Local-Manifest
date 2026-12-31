@@ -95,6 +95,7 @@ def prepare(rom, offline=False, allowlists=(), biometrics=()):
         run(rom, plugin, "verify_ready.py")
 
     asset_args = ["--offline"] if offline else []
+    run(rom, suite, "prepare_librepods.py", *asset_args)
     run(rom, suite, "fetch_depth_assets.py", *asset_args)
     run(rom, suite, "fetch_theme_assets.py", *asset_args)
 
