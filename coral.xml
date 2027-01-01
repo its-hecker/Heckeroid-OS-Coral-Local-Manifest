@@ -57,4 +57,10 @@
            path="packages/apps/ElmyraService"
            remote="heckeroid-github"
            revision="lineage-24.0" />
+
+  <remove-project path="packages/apps/Dialer" optional="true" />
+  <project name="Lunaris-AOSP/packages_apps_Dialer"
+           path="packages/apps/Dialer"
+           remote="heckeroid-github"
+           revision="16.2" />
 </manifest>
